@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 University Management Board</h1>
+            <p>Complete Student & Staff Management System</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('students')">Students</button>
+            <button class="tab-btn" onclick="showTab('staff')">Staff</button>
+            <button class="tab-btn" onclick="showTab('subjects')">Subjects</button>
+            <button class="tab-btn" onclick="showTab('documents')">Documents</button>
+            <button class="tab-btn" onclick="showTab('transfers')">Transfers</button>
+        </div>
+
+        <!-- Students Section -->
+        <div id="students" class="tab-content active">
+            <h2>Students Management</h2>
+            
+            <div class="form-container">
+                <h3>Add New Student</h3>
+                <form id="studentForm">
+                    <input type="text" id="studentName" placeholder="Student Name" required>
+                    <input type="text" id="studentRoll" placeholder="Roll Number" required>
+                    <input type="text" id="studentClass" placeholder="Class/Year" required>
+                    <input type="email" id="studentEmail" placeholder="Email" required>
+                    <input type="tel" id="studentPhone" placeholder="Phone Number" required>
+                    <button type="submit">Add Student</button>
+                </form>
+            </div>
+
+            <div class="data-container">
+                <h3>Students List</h3>
+                <div class="search-box">
+                    <input type="text" id="studentSearch" placeholder="Search students..." onkeyup="searchStudents()">
+                </div>
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No.</th>
+                            <th>Class</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Staff Section -->
+        <div id="staff" class="tab-content">
+            <h2>Staff Management</h2>
+            
+            <div class="form-container">
+                <h3>Add New Staff</h3>
+                <form id="staffForm">
+                    <input type="text" id="staffName" placeholder="Staff Name" required>
+                    <input type="text" id="staffId" placeholder="Staff ID" required>
+                    <input type="text" id="staffDept" placeholder="Department" required>
+                    <input type="text" id="staffDesignation" placeholder="Designation" required>
+                    <input type="email" id="staffEmail" placeholder="Email" required>
+                    <input type="tel" id="staffPhone" placeholder="Phone Number" required>
+                    <button type="submit">Add Staff</button>
+                </form>
+            </div>
+
+            <div class="data-container">
+                <h3>Staff List</h3>
+                <div class="search-box">
+                    <input type="text" id="staffSearch" placeholder="Search staff..." onkeyup="searchStaff()">
+                </div>
+                <table id="staffTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Staff ID</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Subjects Section -->
+        <div id="subjects" class="tab-content">
+            <h2>Subjects Management</h2>
+            
+            <div class="form-container">
+                <h3>Add New Subject</h3>
+                <form id="subjectForm">
+                    <input type="text" id="subjectCode" placeholder="Subject Code" required>
+                    <input type="text" id="subjectName" placeholder="Subject Name" required>
+                    <input type="text" id="subjectTeacher" placeholder="Teacher Name" required>
+                    <input type="text" id="subjectClass" placeholder="Class/Year" required>
+                    <input type="number" id="subjectCredits" placeholder="Credits" required>
+                    <button type="submit">Add Subject</button>
+                </form>
+            </div>
+
+            <div class="data-container">
+                <h3>Subjects List</h3>
+                <div class="search-box">
+                    <input type="text" id="subjectSearch" placeholder="Search subjects..." onkeyup="searchSubjects()">
+                </div>
+                <table id="subjectsTable">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Subject Name</th>
+                            <th>Teacher</th>
+                            <th>Class</th>
+                            <th>Credits</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div id="documents" class="tab-content">
+            <h2>Documents Management</h2>
+            
+            <div class="form-container">
+                <h3>Add New Document</h3>
+                <form id="documentForm">
+                    <input type="text" id="docTitle" placeholder="Document Title" required>
+                    <input type="text" id="docType" placeholder="Document Type (e.g., Certificate, Report)" required>
+                    <input type="text" id="docStudent" placeholder="Student/Staff Name" required>
+                    <input type="date" id="docDate" required>
+                    <input type="text" id="docDescription" placeholder="Description">
+                    <button type="submit">Add Document</button>
+                </form>
+            </div>
+
+            <div class="data-container">
+                <h3>Documents List</h3>
+                <div class="search-box">
+                    <input type="text" id="documentSearch" placeholder="Search documents..." onkeyup="searchDocuments()">
+                </div>
+                <table id="documentsTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Person</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Transfers Section -->
+        <div id="transfers" class="tab-content">
+            <h2>Transfer Management</h2>
+            
+            <div class="form-container">
+                <h3>Add New Transfer</h3>
+                <form id="transferForm">
+                    <input type="text" id="transferStudent" placeholder="Student Name" required>
+                    <input type="text" id="transferFrom" placeholder="From Class/Department" required>
+                    <input type="text" id="transferTo" placeholder="To Class/Department" required>
+                    <input type="date" id="transferDate" required>
+                    <input type="text" id="transferReason" placeholder="Reason for Transfer" required>
+                    <select id="transferStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                    <button type="submit">Add Transfer</button>
+                </form>
+            </div>
+
+            <div class="data-container">
+                <h3>Transfers List</h3>
+                <div class="search-box">
+                    <input type="text" id="transferSearch" placeholder="Search transfers..." onkeyup="searchTransfers()">
+                </div>
+                <table id="transfersTable">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transfersBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>         
